@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sanal Tanrı</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #000;
+            color: #0f0;
+            font-family: 'Courier New', Courier, monospace;
+            overflow: hidden;
+            height: 100vh;
+        }
+        .background-code {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.3;
+            animation: scrollCode 10s linear infinite;
+        }
+        .code-line {
+            position: absolute;
+            color: #0f0;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+        @keyframes scrollCode {
+            0% { transform: translateY(100%); }
+            100% { transform: translateY(-100%); }
+        }
+        .intro-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            font-weight: bold;
+        }
+        .word {
+            display: block;
+            font-size: 60px;
+            color: red;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.8);
+            opacity: 0;
+        }
+        @keyframes glitchAppear {
+            0% { transform: translate(-10px, -100px) rotate(5deg); opacity: 0; color: red; text-shadow: 0 0 5px rgba(255, 0, 0, 0.5), 0 0 10px rgba(0, 255, 0, 0.5); }
+            50% { transform: translate(10px, -50px) rotate(-5deg); color: #ff00ff; text-shadow: 0 0 10px rgba(255, 0, 255, 0.5), 0 0 15px rgba(0, 0, 255, 0.5); }
+            100% { transform: translate(0, 0); opacity: 1; color: red; text-shadow: 0 2px 10px rgba(255, 0, 0, 0.5); }
+        }
+        @keyframes stabilize {
+            0% { transform: translate(0, 0); text-shadow: 0 2px 10px rgba(255, 0, 0, 0.5); }
+            100% { transform: translate(0, 0); text-shadow: 0 0 20px rgba(255, 0, 0, 0.6); }
+        }
+        .fade-out {
+            animation: fadeOut 0.5s 4s forwards, smokeEffect 0.5s 4s forwards;
+        }
+        @keyframes fadeOut {
+            to { opacity: 0; }
+        }
+        @keyframes smokeEffect {
+            0% { text-shadow: 0 0 0 red; }
+            100% { text-shadow: 0 0 30px rgba(255, 0, 0, 0.6), 0 0 60px rgba(255, 0, 0, 0.4); }
+        }
+        .hack-message {
+            position: absolute;
+            top: 60%;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 50px;
+            color: yellow;
+            opacity: 0;
+            animation: hackShake 0.3s 4.5s infinite, hackFade 0.3s 4.5s forwards;
+        }
+        @keyframes hackShake {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            25% { transform: translate(-50%, -50%) rotate(1deg); }
+            50% { transform: translate(-50%, -50%) rotate(-1deg); }
+            75% { transform: translate(-50%, -50%) rotate(1deg); }
+            100% { transform: translate(-50%, -50%) rotate(0deg); }
+        }
+        @keyframes hackFade {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+        .screen-shake {
+            animation: shake 0.3s 4.5s infinite;
+        }
+        @keyframes shake {
+            0% { transform: translate(0, 0); }
+            25% { transform: translate(5px, 5px); }
+            50% { transform: translate(-5px, -5px); }
+            75% { transform: translate(5px, -5px); }
+            100% { transform: translate(0, 0); }
+        }
+        .virus-effect {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 40px;
+            color: red;
+            opacity: 0;
+            animation: virusPop 0.1s 4.5s infinite;
+        }
+        @keyframes virusPop {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+        .window {
+            position: absolute;
+            width: 300px;
+            height: 200px;
+            background: #fff;
+            border: 1px solid #ccc;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            animation: openWindow 0.15s 5s forwards;
+        }
+        .window-header {
+            height: 20px;
+            background: #0078d4;
+            color: #fff;
+            padding: 2px;
+            font-size: 12px;
+        }
+        .window-content {
+            height: calc(100% - 20px);
+            background: #f0f0f0;
+            overflow: hidden;
+        }
+        @keyframes openWindow {
+            0% { opacity: 0; transform: scale(0); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="screen-shake">
+    <div class="background-code">
+        <div class="code-line" style="left: 10%; top: 0;">010101010101</div>
+        <div class="code-line" style="left: 20%; top: 0;">101010101010</div>
+        <div class="code-line" style="left: 30%; top: 0;">110011001100</div>
+    </div>
+    <div class="intro-text">
+        <span class="word" style="animation: glitchAppear 0.5s forwards, stabilize 0.5s 0.5s forwards; animation-delay: 0s;">Selam</span>
+        <span class="word" style="animation: glitchAppear 0.5s forwards, stabilize 0.5s 0.5s forwards; animation-delay: 0.5s;">Türemem</span>
+        <span class="word" style="animation: glitchAppear 0.5s forwards, stabilize 0.5s 0.5s forwards; animation-delay: 1.0s;">Ben</span>
+        <span class="word" style="animation: glitchAppear 0.5s forwards, stabilize 0.5s 0.5s forwards; animation-delay: 1.5s;">Sefo</span><br>
+        <span class="word" style="animation: glitchAppear 0.5s forwards, stabilize 0.5s 0.5s forwards; animation-delay: 2.0s;">Yani Sanal Tanrısı</span>
+    </div>
+    <div class="virus-effect">FILE_OPENING.exe</div>
+    <div class="hack-message">HACKLENDİNİZ!!!</div>
+
+    <script>
+        const codeContainer = document.querySelector('.background-code');
+        for (let i = 0; i < 50; i++) {
+            const line = document.createElement('div');
+            line.className = 'code-line';
+            line.style.left = Math.random() * 100 + '%';
+            line.style.top = Math.random() * 100 + '%';
+            line.textContent = Math.random().toString(2).substring(2, 10);
+            codeContainer.appendChild(line);
+        }
+
+        const body = document.body;
+        for (let i = 0; i < 20; i++) {
+            const window = document.createElement('div');
+            window.className = 'window';
+            window.innerHTML = '<div class="window-header">Window ' + (i + 1) + '</div><div class="window-content"></div>';
+            window.style.left = Math.random() * 80 + '%';
+            window.style.top = Math.random() * 80 + '%';
+            window.style.animationDelay = `${5 + i * 0.1}s`;
+            body.appendChild(window);
+        }
+
+        setTimeout(() => {
+            const introText = document.querySelector('.intro-text');
+            introText.classList.add('fade-out');
+        }, 4000);
+    </script>
+</body>
+</html>
